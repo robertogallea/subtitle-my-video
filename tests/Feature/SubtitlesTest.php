@@ -42,6 +42,15 @@ class SubtitlesTest extends TestCase
         $this->assertSame(['It is very cheap.', 'My advice is to get there early.'], array_column($cues, 'text'));
     }
 
+    public function test_no_word_is_left_alone_at_the_end(): void
+    {
+        $text = 'These subtitles were written by Whisper, running right here on this server.';
+        $cues = (new CueBuilder)->build([new Segment(0, 4000, $text)], 38, 4000);
+
+        $this->assertSame($text, implode(' ', array_column($cues, 'text')));
+        $this->assertGreaterThan(12, mb_strlen(end($cues)['text']));
+    }
+
     public function test_srt(): void
     {
         $srt = (new SubtitleWriter)->srt([['start_ms' => 1234, 'end_ms' => 3661005, 'text' => "Hello\n\nworld"]]);

@@ -51,11 +51,27 @@ class CueBuilder
     /** @return list<string> pieces of similar length, so no single word is left over at the end */
     private function split(string $text, int $max): array
     {
-        $target = mb_strlen($text) / ceil(mb_strlen($text) / $max);
+        $words = $this->words($text, $max);
+        $count = (int) ceil(mb_strlen($text) / $max);
+
+        // Words rarely fill every line exactly: when they need one more piece, balance over that many.
+        while (count($pieces = $this->fill($words, $max, mb_strlen($text) / $count)) > $count) {
+            $count++;
+        }
+
+        return $pieces;
+    }
+
+    /**
+     * @param  list<string>  $words
+     * @return list<string>
+     */
+    private function fill(array $words, int $max, float $target): array
+    {
         $pieces = [];
         $current = '';
 
-        foreach ($this->words($text, $max) as $word) {
+        foreach ($words as $word) {
             $candidate = $current === '' ? $word : "{$current} {$word}";
 
             if ($current !== '' && (mb_strlen($candidate) > $max || mb_strlen($current) >= $target)) {
@@ -66,9 +82,7 @@ class CueBuilder
             }
         }
 
-        $pieces[] = $current;
-
-        return $pieces;
+        return [...$pieces, $current];
     }
 
     /** Languages without spaces arrive as one long "word": cut those by character. */
