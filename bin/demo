@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Runs the site, transcription, rendering and cleanup. Ctrl+C stops everything.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export PHP_INI_SCAN_DIR=":$PWD/php"
+
+pids=()
+trap 'kill "${pids[@]}" 2>/dev/null || true' EXIT
+
+php artisan queue:work --queue=transcribe --timeout=900 & pids+=($!)
+php artisan queue:work --queue=render --timeout=900 & pids+=($!)
+php artisan schedule:work > /dev/null & pids+=($!)
+# Several processes: while one streams a video, the others answer page requests.
+PHP_CLI_SERVER_WORKERS=4 php artisan serve --no-reload --port="${PORT:-8000}" & pids+=($!)
+wait -n
