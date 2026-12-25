@@ -7,6 +7,8 @@ A demo for [`sussurrante/whisper-laravel`](https://github.com/sussurrante/whispe
 You need PHP 8.3+, Composer, Node 22+, `ffmpeg` with libass, and Linux (x86-64 or arm64) or macOS (arm64).
 
 ```bash
+git clone https://github.com/robertogallea/subtitle-my-video.git
+cd subtitle-my-video
 composer setup   # dependencies, database, frontend, Whisper core and model
 bin/demo         # http://localhost:8000
 ```
@@ -52,7 +54,7 @@ Keep the timeouts in this order: `WHISPER_TIMEOUT` (840) < job timeout (900) < `
 On an Ubuntu 24.04 server (4 vCPUs and 8 GB of RAM is a comfortable start), with your domain pointing at it:
 
 ```bash
-sudo git clone <this repository> /var/www/subtitles
+sudo git clone https://github.com/robertogallea/subtitle-my-video.git /var/www/subtitles
 sudo /var/www/subtitles/deploy/install.sh subtitles.example.com
 ```
 

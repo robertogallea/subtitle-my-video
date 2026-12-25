@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Sets up the app on a fresh Ubuntu 24.04 server. Run it again after `git pull` to update.
-#   sudo git clone <this repository> /var/www/subtitles
+#   sudo git clone https://github.com/robertogallea/subtitle-my-video.git /var/www/subtitles
 #   sudo /var/www/subtitles/deploy/install.sh subtitles.example.com
 set -euo pipefail
 
