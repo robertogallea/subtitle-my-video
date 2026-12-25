@@ -201,6 +201,15 @@ class VideoFlowTest extends TestCase
         $this->assertSame(1, Video::count());
     }
 
+    public function test_forwarded_headers_count_only_behind_a_trusted_proxy(): void
+    {
+        $headers = ['X-Forwarded-Host' => 'demo.example.com', 'X-Forwarded-Proto' => 'https'];
+        $this->get('/', $headers)->assertDontSee('https://demo.example.com');
+
+        config(['trustedproxy.proxies' => '*']);
+        $this->get('/', $headers)->assertSee('https://demo.example.com/videos');
+    }
+
     public function test_the_privacy_page_shows_the_contact(): void
     {
         config(['subtitles.contact' => 'hello@example.com']);

@@ -4,6 +4,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 export PHP_INI_SCAN_DIR=":$PWD/php"
 
+# Codespaces puts its own HTTPS proxy in front of the app.
+if [ "${CODESPACES:-}" = true ]; then export TRUSTED_PROXIES='*'; fi
+
 pids=()
 trap 'kill "${pids[@]}" 2>/dev/null || true' EXIT
 

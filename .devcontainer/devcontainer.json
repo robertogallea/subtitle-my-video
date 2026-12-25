@@ -1,0 +1,14 @@
+{
+    "name": "Subtitle My Video",
+    "build": { "dockerfile": "Dockerfile" },
+    "features": {
+        "ghcr.io/devcontainers/features/node:1": { "version": "22" }
+    },
+    "hostRequirements": { "cpus": 2, "memory": "8gb" },
+    "forwardPorts": [8000],
+    "portsAttributes": {
+        "8000": { "label": "Subtitle My Video", "onAutoForward": "openBrowser" }
+    },
+    "postCreateCommand": "composer setup",
+    "postAttachCommand": "curl -fs localhost:8000/up > /dev/null || bin/demo"
+}

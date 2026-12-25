@@ -2,7 +2,15 @@
 
 A demo for [`sussurrante/whisper-laravel`](https://github.com/sussurrante/whisper-laravel): upload a short video, fix the text, and download it with burned-in subtitles. Whisper runs on your own server, so there is no API key and the audio is not sent to an external service.
 
-## Run it
+![Choosing the sample video, checking its transcription, trying the subtitle styles and getting the finished video](docs/demo.gif)
+
+## Try it in your browser
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/robertogallea/subtitle-my-video)
+
+This starts your own private copy on GitHub's servers, using your account's included Codespaces hours. The first start takes several minutes, because it downloads the Whisper models. The app then opens on port 8000; if your browser blocks the new tab, open it from the **Ports** panel. Stop the codespace when you are done.
+
+## Run it on your machine
 
 You need PHP 8.3+, Composer, Node 22+, `ffmpeg` with libass, and Linux (x86-64 or arm64) or macOS (arm64).
 
@@ -39,7 +47,7 @@ $response->transcript->segments; // start, end and text, in milliseconds
 | Variable | Default | |
 |---|---|---|
 | `WHISPER_MODEL` | `small` | `base` is lighter but less accurate. After changing it: `php artisan whisper:install --model=NAME` |
-| `WHISPER_THREADS` | `4` | No more than the available cores |
+| `WHISPER_THREADS` | up to 4 | By default, the available cores up to 4 |
 | `SUBTITLES_MAX_SECONDS` | `60` | Longest video accepted |
 | `SUBTITLES_MAX_UPLOAD_MB` | `100` | Raise `php/uploads.ini` and `deploy/nginx.conf` too |
 | `SUBTITLES_KEEP_HOURS` | `24` | Videos are deleted after this |
@@ -70,3 +78,7 @@ The script sets up nginx, PHP-FPM, the workers and the cleanup, then tells you h
 ## Credits
 
 Font: [Poppins](https://github.com/google/fonts/tree/main/ofl/poppins), OFL licence (`resources/fonts/OFL.txt`). The voice in the sample is synthetic: [Piper](https://github.com/OHF-Voice/piper1-gpl) with a voice trained on the public-domain LJ Speech dataset.
+
+## Licence
+
+[MIT](LICENSE)
